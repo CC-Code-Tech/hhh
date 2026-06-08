@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBank App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Экран авторизации -->
+    <div id="auth-screen" class="screen active">
+        <div class="auth-box">
+            <h1>🏦 NeoBank</h1>
+            <p>Введите данные для входа или регистрации</p>
+            <input type="text" id="auth-nick" placeholder="Никнейм">
+            <input type="password" id="auth-pass" placeholder="Пароль">
+            <button onclick="login()">Войти / Зарегистрироваться</button>
+            <p class="hint">Если аккаунта нет, он будет создан автоматически.</p>
+        </div>
+    </div>
+
+    <!-- Основное приложение -->
+    <div id="app-screen" class="screen">
+        <header>
+            <h2>Привет, <span id="user-display">User</span>!</h2>
+            <button class="logout-btn" onclick="logout()">Выйти</button>
+        </header>
+
+        <nav>
+            <button onclick="showSection('dashboard')">Главная</button>
+            <button onclick="showSection('clicker')">Кликер</button>
+            <button onclick="showSection('promo')">Промокоды</button>
+            <button id="admin-nav-btn" onclick="showSection('admin')" style="display: none;">Админ-панель</button>
+        </nav>
+
+        <main>
+            <!-- Главная -->
+            <section id="dashboard" class="section active">
+                <div class="card">
+                    <h3>Ваш баланс</h3>
+                    <p class="balance"><span id="balance-display">0</span> 🪙</p>
+                </div>
+            </section>
+
+            <!-- Кликер -->
+            <section id="clicker" class="section">
+                <div class="card">
+                    <h3>💰 Кликер</h3>
+                    <p>Накликай 5000 раз, чтобы получить 10 монет!</p>
+                    <p>Кликов до награды: <span id="clicks-left">5000</span></p>
+                    <button class="click-btn" onclick="handleClick()">КЛИК! 👆</button>
+                </div>
+            </section>
+
+            <!-- Промокоды -->
+            <section id="promo" class="section">
+                <div class="card">
+                    <h3>🎁 Активация промокода</h3>
+                    <input type="text" id="promo-input" placeholder="Введите промокод">
+                    <button onclick="applyPromo()">Активировать</button>
+                    <p id="promo-message"></p>
+                </div>
+            </section>
+
+            <!-- Админ-панель -->
+            <section id="admin" class="section">
+                <div class="card">
+                    <h3>🛠 Управление пользователями</h3>
+                    <input type="text" id="admin-target-nick" placeholder="Никнейм пользователя">
+                    <input type="number" id="admin-amount" placeholder="Сумма (минус для списания)">
+                    <button onclick="adminModifyBalance()">Изменить баланс</button>
+                    <p id="admin-user-message"></p>
+                </div>
+                <div class="card">
+                    <h3>🎟 Создание промокода</h3>
+                    <input type="text" id="new-promo-code" placeholder="Код (например, SUPER)">
+                    <input type="number" id="new-promo-amount" placeholder="Сумма награды">
+                    <button onclick="adminCreatePromo()">Создать промокод</button>
+                    <p id="admin-promo-message"></p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
